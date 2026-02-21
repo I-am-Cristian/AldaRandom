@@ -1,4 +1,4 @@
-def bubble_Sort(arr):
+def bubble_sort(arr):
     """
     Notacion Big O: O(n^2) en el peor de los casos
     Complejidad especial es O(n) en el mejor de los casos (cuando la lista ya está ordenada)
