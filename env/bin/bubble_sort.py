@@ -1,9 +1,10 @@
 def bubble_sort(arr):
     """
-    Notacion Big O: O(n^2) en el peor de los casos
-    Complejidad especial es O(n) en el mejor de los casos (cuando la lista ya está ordenada)
-    Es un algoritmo de ordenamiento que compara cada par de elementos adyacentes y los intercambia
-    si están en el orden incorrecto. El proceso se repite hasta que la lista esté ordenada.
+    Big O Notation: O(n^2) in the worst case
+    Special complexity: O(n) in the best case (when the list is already sorted)
+    It is a sorting algorithm that compares each pair of adjacent elements
+    and swaps them if they are in the wrong order. The process is repeated
+    until the list is completely sorted.
     """
     
     n = len(arr)
@@ -13,5 +14,4 @@ def bubble_sort(arr):
             
             if arr[j] > arr[j+1]:
                 arr[j], arr[j+1] = arr[j+1], arr[j]
-    
     return arr

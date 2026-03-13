@@ -1,11 +1,11 @@
 def merge_sort(arr):
     """
-    Notacion Big O: O(n log n) .
-    Es un algoritmo de ordenamiento basado en el principio de "divide y vencerás". 
-    Divide recursivamente la lista por la mitad hasta tener sublistas de un solo elemento, 
-    y luego compara y mezcla (merge) estas sublistas paso a paso para reconstruir una única
-    lista final ordenada.
+    Big O Notation: O(n log n).
 
+    It is a sorting algorithm based on the "divide and conquer" principle.
+    It recursively divides the list into halves until sublists of a single
+    element are obtained. Then, it compares and merges these sublists step
+    by step to reconstruct one final sorted list.
     """
     
     if len(arr) > 1:

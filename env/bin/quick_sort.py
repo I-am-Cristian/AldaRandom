@@ -1,10 +1,11 @@
 def quick_sort(arr):
     """
-    Notacion Big O: O(n^2) en el peor de los casos (ocurre si el "pivote" 
-    elegido es siempre el número más grande o el más pequeño de la lista, 
-    lo que crea divisiones muy desiguales).
-    Complejidad especial es O(n log n) en el mejor y en el caso promedio 
-    (cuando el pivote logra dividir la lista en dos mitades casi iguales).
+    Big O Notation: O(n^2) in the worst case (this occurs if the chosen
+    "pivot" is always the largest or the smallest element in the list,
+    which produces very unbalanced partitions).
+
+    Special complexity: O(n log n) in the best and average cases
+    (when the pivot divides the list into two nearly equal halves).
     """
     
     if len(arr) <= 1:

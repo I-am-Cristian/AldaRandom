@@ -8,11 +8,9 @@ from env.bin.merge_sort import merge_sort
 from env.bin.quick_sort import quick_sort
 
 
-# tamaños de entrada
-input_sizes = [100, 200, 500, 1000, 2000]
+input_sizes = [100, 1000, 5000, 10000]
 
 
-# diccionario para guardar resultados
 results = {
 
     "Bubble": [],
@@ -34,8 +32,6 @@ def measure_time(sort_function, arr):
 
     return end - start
 
-
-# experimento principal
 
 for size in input_sizes:
 
