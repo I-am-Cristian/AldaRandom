@@ -4,52 +4,73 @@ import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
-# Load dataset and Correct strange symbol in Goal Difference (−)
-df = pd.read_csv("FIFA - 1930.csv")
+# Cargar el dataset completo (FIFA.csv)
+df = pd.read_csv("FIFA.csv", sep=";")
+
+# Limpiar el símbolo extraño en Goal Difference (ej: "−" a "-")
 df["Goal Difference"] = df["Goal Difference"].replace("−", "-", regex=True)
-df["Goal Difference"] = df["Goal Difference"].astype(int)
+df["Goal Difference"] = pd.to_numeric(df["Goal Difference"], errors="coerce")
 
+# Asegurar tipos numéricos
+numeric_cols = ["Games Played", "Win", "Draw", "Loss", "Goals For", "Goals Against", "Goal Difference", "Points", "year"]
+for col in numeric_cols:
+    df[col] = pd.to_numeric(df[col], errors="coerce")
 
-#Vi1: Correlation heatmap
-"""A correlation heatmap shows how related the variables are to each other.
-    Close to 1 → strong positive relationship
-    Close to -1 → strong negative relationship
-    Close to 0 → almost no relationship"""
+# Eliminar filas con valores nulos en columnas clave
+df = df.dropna(subset=numeric_cols)
 
-plt.figure()
-correlation = df.corr(numeric_only=True)
-sns.heatmap(correlation, annot=True)
-plt.title("Correlation Heatmap - FIFA 1930")
+# -------------------------------------------------------------------
+# VISUALIZACIÓN 1: Heatmap de correlación (considerando el año)
+# -------------------------------------------------------------------
+plt.figure(figsize=(10, 6))
+correlation = df[numeric_cols].corr()
+sns.heatmap(correlation, annot=True, cmap="coolwarm", fmt=".2f")
+plt.title("Correlation Heatmap - FIFA World Cup (1930-2022)")
+plt.tight_layout()
 plt.show()
 
-
-
-#Vi2: histogram the Goals For
-"""It is a histogram, it shows how the goals scored (Goals For) are distributed."""
-plt.figure()
-sns.histplot(df["Goals For"], bins=5, kde=True)
-plt.title("Distribution of Goals Scored - FIFA 1930")
-plt.xlabel("How many teams have that amount?")
-plt.ylabel("E")
+# -------------------------------------------------------------------
+# VISUALIZACIÓN 2: Distribución de goles a favor a través de los años
+# -------------------------------------------------------------------
+plt.figure(figsize=(12, 6))
+sns.histplot(data=df, x="Goals For", bins=20, kde=True, color="green", alpha=0.6)
+plt.title("Distribution of Goals Scored (All Teams, All Editions)")
+plt.xlabel("Goals For")
+plt.ylabel("Number of Teams")
+plt.tight_layout()
 plt.show()
 
+# -------------------------------------------------------------------
+# VISUALIZACIÓN 3: Clústeres (KMeans) usando año + rendimiento
+# -------------------------------------------------------------------
+# Seleccionar características para clustering
+features = df[["Goals For", "Goals Against", "Points", "year"]]
 
-
-#Vi3: Goals For vs Goals Against
-"""Cluster It's a machine learning technique that groups teams based on statistical similarity.
-    The algorithm used was KMeans."""
-    
-features = df[["Goals For", "Goals Against", "Points"]]
-
+# Estandarizar
 scaler = StandardScaler()
 scaled = scaler.fit_transform(features)
 
-kmeans = KMeans(n_clusters=3, random_state=42)
+# Aplicar KMeans
+kmeans = KMeans(n_clusters=4, random_state=42, n_init=10)
 df["Cluster"] = kmeans.fit_predict(scaled)
 
-plt.figure()
-sns.scatterplot(data=df, x="Goals For", y="Goals Against", hue="Cluster")
-plt.title("Team Clusters - FIFA 1930")
+# Gráfico de clústeres (Goals For vs Goals Against, coloreado por cluster y con tamaño según año)
+plt.figure(figsize=(12, 7))
+scatter = sns.scatterplot(
+    data=df,
+    x="Goals For",
+    y="Goals Against",
+    hue="Cluster",
+    size="year",
+    sizes=(20, 200),
+    palette="Set2",
+    alpha=0.7
+)
+plt.title("Team Clusters Based on Goals & Points (with Year as Size)")
+plt.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
+plt.tight_layout()
 plt.show()
 
-
+# Opcional: mostrar centroides de los clústeres
+print("Cluster centers (scaled):")
+print(pd.DataFrame(scaler.inverse_transform(kmeans.cluster_centers_), columns=features.columns))
